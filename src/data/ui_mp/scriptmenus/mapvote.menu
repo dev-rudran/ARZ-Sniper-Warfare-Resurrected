@@ -1,0 +1,18 @@
+#include "ui_mp/common/mapvote.inc"
+{
+	menuDef
+	{
+		name			"mapvote"
+		rect			FULLSCREEN_WIDE HORIZONTAL_ALIGN_FULLSCREEN VERTICAL_ALIGN_FULLSCREEN
+		style 			WINDOW_STYLE_EMPTY
+		focuscolor		1 1 1 1
+		blurworld 		2
+		onESC 			{ ; }
+
+		MAPVOTE_COUNTDOWN
+
+		MAPVOTE( 0, 0, 1 )
+		MAPVOTE( 1, 1, 1 )
+		MAPVOTE( 2, 2, 1 )
+	}
+}

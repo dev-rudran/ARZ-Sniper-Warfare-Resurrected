@@ -1,0 +1,62 @@
+#include "ui_mp/common/redux.inc"
+
+#define WHITELISTED					dvarBool( "ui_whitelisted" )
+
+#undef _CHOICE_Y_TEXTALIGN
+#define _CHOICE_Y_TEXTALIGN 5
+
+#define SNIPER_BUTTON_WRAPPER( idx, page, sniper_ref, sniper_name, sniper_tex, sniper_origin ) \
+	SNIPER_BUTTON_WRAPPER_WL( idx, page, sniper_ref, sniper_name, sniper_tex, sniper_origin, 0 )
+
+#define SNIPER_BUTTON_WRAPPER_WL( idx, page, sniper_ref, sniper_name, sniper_tex, sniper_origin, disabled ) \
+	REDUX_BUTTON_ALL( idx, "@" + sniper_name, scriptmenuresponse sniper_ref, localVarInt( "ui_sniper_page" ) == page, ;, ;, disabled ) \
+	CREATE_TEXT( _CHOICE_RECT( idx ), sniper_origin, 1 1 1 0.25, localVarInt( "ui_sniper_page" ) == page, textfont 0; textalignx 8; textaligny 5; textscale 0.2; textstyle 3; textalign ITEM_ALIGN_TOP_LEFT ) \
+	CREATE_SHADER_EX( _CHOICE_ORIGIN( idx ) 64 32 1 1, "hud_" + sniper_tex, 1 1 1 1, localVarInt( "ui_sniper_page" ) == page, origin 180 2 )
+
+//                         id       page    ref             			name                    		material                		game							disabled
+#define SNIPERS	\
+    SNIPER_BUTTON_WRAPPER( 0, 	    0, 	    "aa12", 					"3-Line Rifle", 				"3line", 					"VANGUARD" ) \
+	SNIPER_BUTTON_WRAPPER( 1, 	    0, 	    "fn2000", 					"AS50", 						"as50", 					"MODERN WARFARE 3" ) \
+	SNIPER_BUTTON_WRAPPER( 2, 	    0, 	    "rpg", 						"Atlas 20mm", 					"atlas",					"ADVANCED WARFARE" ) \
+	SNIPER_BUTTON_WRAPPER( 3, 	    0, 	    "ak47", 					"AX-50", 						"ax50", 					"MODERN WARFARE 2019" ) \
+	SNIPER_BUTTON_WRAPPER( 4, 	    0, 	    "p90", 						"Ballista", 					"ballista", 				"BLACK OPS 2" ) \
+	SNIPER_BUTTON_WRAPPER_WL( 5, 	0, 	    "barrett_xmags", 			"Barrett .50cal", 				"barrett50cal", 			"MODERN WARFARE 2", 			!WHITELISTED ) \
+	SNIPER_BUTTON_WRAPPER( 6, 	    0, 	    "m16", 						"Cheytac M200", 				"cheytacm200", 				"ONLINE" ) \
+	SNIPER_BUTTON_WRAPPER( 7, 	    0, 	    "spas12",					"Combat Bow", 					"bow", 						"ONLINE" ) \
+	SNIPER_BUTTON_WRAPPER( 8, 	    0, 	    "model1887", 				"Dragoon", 						"dragoon", 					"BLACK OPS 3" ) \
+	SNIPER_BUTTON_WRAPPER_WL( 9, 	0, 	    "dragunov",					"Dragunov", 					"dragunov", 				"MODERN WARFARE 2", 			!WHITELISTED ) \
+	SNIPER_BUTTON_WRAPPER( 10, 	    0, 	    "kriss", 					"DSR-50", 						"dsr50", 					"BLACK OPS 2" ) \
+	SNIPER_BUTTON_WRAPPER( 0, 	    1, 	    "kriss_silencer", 			"DSR-50 Iron Sight", 			"dsr50", 					"BLACK OPS 2" ) \
+	SNIPER_BUTTON_WRAPPER( 1, 	    1, 	    "famas",					"HDR", 							"hdr",						"MODERN WARFARE 2019" ) \
+	SNIPER_BUTTON_WRAPPER( 2, 	    1, 	    "cheytac_xmags", 			"Intervention", 				"cheytac",					"MODERN WARFARE 2" ) \
+	SNIPER_BUTTON_WRAPPER( 3, 	    1, 	    "cheytac_thermal_xmags",	"Intervention Thermal", 		"cheytac",					"MODERN WARFARE 2" ) \
+	SNIPER_BUTTON_WRAPPER( 4, 	    1, 	    "m4", 						"Kar98k", 						"kar98k", 					"MODERN WARFARE 2019" ) \
+	SNIPER_BUTTON_WRAPPER( 5, 	    1, 	    "m4_silencer",				"Kar98k Iron Sight", 			"kar98k", 					"MODERN WARFARE 2019" ) \
+	SNIPER_BUTTON_WRAPPER( 6, 	    1, 	    "scar",						"L96A1", 						"l96", 						"BLACK OPS 1" ) \
+	SNIPER_BUTTON_WRAPPER( 7, 	    1, 	    "scar_acog", 				"L96A1 Acog Sight", 			"l96", 						"BLACK OPS 1" ) \
+	SNIPER_BUTTON_WRAPPER( 8, 	    1, 	    "scar_shotgun", 			"L96A1 Variable Zoom", 			"l96", 						"BLACK OPS 1" ) \
+	SNIPER_BUTTON_WRAPPER( 9, 	    1, 	    "beretta393", 				"Lee Enfield", 					"enfield", 					"WORLD WAR 2" ) \
+	SNIPER_BUTTON_WRAPPER( 10, 	    1, 	    "uzi", 						"Locus", 						"locus", 					"BLACK OPS 3" ) \
+	SNIPER_BUTTON_WRAPPER( 0, 	    2, 	    "striker", 					"LW3 Tundra", 					"tundra", 					"COLD WAR" ) \
+	SNIPER_BUTTON_WRAPPER( 1, 	    2, 	    "ump45", 					"Lynx", 						"lynx", 					"GHOSTS" ) \
+	SNIPER_BUTTON_WRAPPER( 2, 	    2, 	    "m40a3", 					"M40A3", 						"m40a3", 					"CALL OF DUTY 4" ) \
+	SNIPER_BUTTON_WRAPPER( 3, 	    2, 	    "mg4_acog",					"M40A3 Acog Sight", 			"m40a3", 					"CALL OF DUTY 4" ) \
+	SNIPER_BUTTON_WRAPPER( 4, 	    2, 	    "sa80", 					"MK2 Carbine", 					"mk2", 						"MODERN WARFARE 2019" ) \
+	SNIPER_BUTTON_WRAPPER( 5, 	    2, 	    "m240_thermal", 			"MORS Thermal Sight", 			"mors", 					"ADVANCED WARFARE" ) \
+	SNIPER_BUTTON_WRAPPER( 6, 	    2, 	    "masada", 					"MSR", 							"msr", 						"MODERN WARFARE 3" ) \
+	SNIPER_BUTTON_WRAPPER( 7, 	    2, 	    "glock",					"Pelington 703", 				"pelington", 				"COLD WAR" ) \
+	SNIPER_BUTTON_WRAPPER( 8, 	    2, 	    "tavor",					"PSG-1", 						"psg", 						"BLACK OPS 1" ) \
+	SNIPER_BUTTON_WRAPPER( 9, 	    2, 	    "at4", 						"PTRS-41", 						"ptrs", 					"WORLD AT WAR" ) \
+	SNIPER_BUTTON_WRAPPER( 10, 	    2, 	    "m21", 						"R700", 						"r700", 					"CALL OF DUTY 4" ) \
+	SNIPER_BUTTON_WRAPPER( 0, 	    3, 	    "m21_acog", 				"R700 Acog Sight", 				"r700", 					"CALL OF DUTY 4" ) \
+	SNIPER_BUTTON_WRAPPER( 1, 	    3, 	    "mg4", 						"Scavenger", 					"scavenger", 				"BLACK OPS 1" ) \
+	SNIPER_BUTTON_WRAPPER( 2, 	    3, 	    "pp2000",					"SDK", 							"sdk", 						"WORLD WAR II" ) \
+	SNIPER_BUTTON_WRAPPER( 3, 	    3, 	    "fal", 						"Springfield", 					"warbird",					"WORLD WAR II" ) \
+	SNIPER_BUTTON_WRAPPER( 4, 	    3, 	    "rpd", 						"SP-R 208", 					"spr", 						"MODERN WARFARE 2019" ) \
+	SNIPER_BUTTON_WRAPPER( 5, 	    3, 	    "ranger",					"SRS99-AM", 					"srs99", 					"HALO 3" ) \
+	SNIPER_BUTTON_WRAPPER( 6, 	    3, 	    "m79", 						"Swiss K3", 					"swiss", 					"COLD WAR" ) \
+	SNIPER_BUTTON_WRAPPER( 7, 	    3, 	    "aug", 						"Type 99", 						"type99", 					"VANGUARD" ) \
+	SNIPER_BUTTON_WRAPPER( 8, 	    3, 	    "mp5k_thermal", 			"VKS Thermal Sight", 			"vks", 						"GHOSTS" ) \
+	SNIPER_BUTTON_WRAPPER( 9, 	    3, 	    "stinger", 					"WZ .35", 						"wz35", 					"WORLD WAR II" ) \
+	SNIPER_BUTTON_WRAPPER( 10, 	    3, 	    "tmp", 						"ZRG 20mm", 					"zrg", 						"COLD WAR" ) \
+	SNIPER_BUTTON_WRAPPER( 0, 	    4, 	    "usp_akimbo", 				"USP-45 Akimbo", 				"icon_usp_45", 				"MODERN WARFARE 2" )

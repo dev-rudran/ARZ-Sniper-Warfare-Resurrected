@@ -1,0 +1,63 @@
+#include "ui_mp/scriptmenus/customization.menu"
+
+#define MENU_NAME           	    "secondary"
+#define MENU_TITLE           	    "SELECT SECONDARY"
+
+menudef
+{
+	name 							MENU_NAME
+	rect 							0 0 640 480 4 4
+	forecolor 						1 1 1 1
+	onOpen
+	{
+		open MENU_NAME"_r";
+		lerp x "from" -200 "to" 0 "over" 0.1;
+		lerp alpha "from" 0 "to" 1 "over" 0.1;
+		setLocalVarInt "ui_sniper_page" 0;
+	}
+	onRequestClose
+	{
+		close MENU_NAME"_r";
+		lerp alpha "from" 1 "to" 0 "over" 0.1;
+		lerp x "from" 0 "to" -200 "over" 0.1;
+	}
+	onEsc
+	{
+		close self;
+		open class;
+	}
+	execKey "e"
+	{
+		PREVIOUS_PAGE;
+	}
+	execKey "r"
+	{
+		NEXT_PAGE;
+	}
+
+    REDUX_INGAME_MENU( MENU_TITLE )
+    SNIPERS
+	FOOTER_BUTTONS
+}
+
+menudef
+{
+	name 							MENU_NAME"_r"
+	rect 							0 0 640 480 4 4
+	forecolor 						1 1 1 1
+	visible 						when ( menuisopen( MENU_NAME ) )
+	decoration
+	onOpen
+	{
+		lerp x "from" 200 "to" 0 "over" 0.1;
+		lerp alpha "from" 0 "to" 1 "over" 0.1;
+	}
+	onRequestClose
+	{
+		lerp alpha "from" 1 "to" 0 "over" 0.1;
+		lerp x "from" 0 "to" 200 "over" 0.1;
+	}
+
+	CREATE_SHADER( 0 0 854 480 0 0, "gradient_fadein", 0 0 0 0.4 )
+	REDUX_GAME_WIDGET
+}

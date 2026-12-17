@@ -1,0 +1,5 @@
+dist/
+*.iwd
+*.ff
+demos/
+logs/

@@ -1,0 +1,119 @@
+#include "ui_mp/common/redux.inc"
+
+#define MENU_NAME					"weaponbar_hd"
+
+#define WEAPON_DETAILS( hudWeapon, weapon ) \
+		CREATE_SHADER_VIS( -144 -40 64 32 10 10, "hud_" + hudWeapon, 1 1 1 1, weaponname() == weapon + "_mp" ) \
+		CREATE_TEXT( -121 -38 100 24 10 10, "@WEAPON_" + weapon, 1 1 1 0.75, weaponname() == weapon + "_mp", textscale 0.19; textfont UI_FONT_BOLD; textstyle ITEM_TEXTSTYLE_SHADOWED; textaligny -20; textalignx -2; textalign ITEM_ALIGN_MIDDLE_RIGHT )
+
+#define WEAPON_DETAILS_SPECIAL( hudWeapon, weapon, actualWeapon ) \
+		CREATE_SHADER_VIS( -144 -40 64 32 10 10, "hud_" + hudWeapon, 1 1 1 1, weaponname() == actualWeapon + "_mp" ) \
+		CREATE_TEXT( -121 -38 100 24 10 10, "@WEAPON_" + weapon, 1 1 1 0.75, weaponname() == actualWeapon + "_mp", textscale 0.19; textfont UI_FONT_BOLD; textstyle ITEM_TEXTSTYLE_SHADOWED; textaligny -20; textalignx -2; textalign ITEM_ALIGN_MIDDLE_RIGHT )
+
+#define WEAPON_DETAILS_32( hudWeapon, weapon ) \
+		CREATE_SHADER_VIS( -144 -40 32 32 10 10, "hud_" + hudWeapon, 1 1 1 1, weaponname() == weapon + "_mp" ) \
+		CREATE_TEXT( -121 -38 100 24 10 10, "@WEAPON_" + weapon, 1 1 1 0.75, weaponname() == weapon + "_mp", textscale 0.19; textfont UI_FONT_BOLD; textstyle ITEM_TEXTSTYLE_SHADOWED; textaligny -20; textalignx -2; textalign ITEM_ALIGN_MIDDLE_RIGHT )
+
+#define WEAPON_DETAILS_SCALE( hudWeapon, weapon ) \
+		CREATE_SHADER_VIS( -144 -40 64 16 10 10, "hud_" + hudWeapon, 1 1 1 1, weaponname() == weapon + "_mp" ) \
+		CREATE_TEXT( -121 -38 100 24 10 10, "@WEAPON_" + weapon, 1 1 1 0.75, weaponname() == weapon + "_mp", textscale 0.19; textfont UI_FONT_BOLD; textstyle ITEM_TEXTSTYLE_SHADOWED; textaligny -20; textalignx -2; textalign ITEM_ALIGN_MIDDLE_RIGHT )
+
+#define CUSTOM_WEAPON_DETAILS( wpnLabel, weapon, actualWeapon ) \
+		CREATE_SHADER_VIS( -144 -40 64 32 10 10, "hud_" + weapon, 1 1 1 1, weaponname() == actualWeapon + "_mp" ) \
+		CREATE_TEXT( -121 -38 100 24 10 10, wpnLabel, 1 1 1 0.75, weaponname() == actualWeapon + "_mp", textscale 0.19; textfont UI_FONT_BOLD; textstyle ITEM_TEXTSTYLE_SHADOWED; textaligny -20; textalignx -2; textalign ITEM_ALIGN_MIDDLE_RIGHT )
+
+#define CUSTOM_WEAPON_DETAILS_SCALE( wpnLabel, weapon, actualWeapon ) \
+		CREATE_SHADER_VIS( -144 -40 64 16 10 10, "hud_" + weapon, 1 1 1 1, weaponname() == actualWeapon + "_mp" ) \
+		CREATE_TEXT( -121 -38 100 24 10 10, wpnLabel, 1 1 1 0.75, weaponname() == actualWeapon + "_mp", textscale 0.19; textfont UI_FONT_BOLD; textstyle ITEM_TEXTSTYLE_SHADOWED; textaligny -20; textalignx -2; textalign ITEM_ALIGN_MIDDLE_RIGHT )
+
+#define CUSTOM_WEAPON_DETAILS_SCALE_32_32( wpnLabel, weapon, actualWeapon ) \
+		CREATE_SHADER_VIS( -144 -40 32 32 10 10, "hud_" + weapon, 1 1 1 1, weaponname() == actualWeapon + "_mp" ) \
+		CREATE_TEXT( -121 -38 100 24 10 10, wpnLabel, 1 1 1 0.75, weaponname() == actualWeapon + "_mp", textscale 0.19; textfont UI_FONT_BOLD; textstyle ITEM_TEXTSTYLE_SHADOWED; textaligny -20; textalignx -2; textalign ITEM_ALIGN_MIDDLE_RIGHT )
+
+menudef
+{
+	name 							MENU_NAME
+	rect 							7 4 640 480 4 4
+	forecolor 						1 1 1 1
+	visible when ( !HUD_HIDE_WEAPONS && !HUD_IS_ACTIVE && !HUD_IS_HARDCORE && !HUD_HIDE_ENDGAME && !HUD_HIDE_INKILLCAM && !HUD_HIDE_SELECTINGLOCATION )
+
+	CREATE_TEXT( -40 -34 0 18 10 10, player( "clipAmmo" ), 1 1 1 1, 1, textscale 0.55; textstyle 3; textalignx -6; textaligny -0.5; textalign ITEM_ALIGN_MIDDLE_RIGHT )
+	CREATE_SHADER( -40 -34 0.5 18 10 10, "white", 1 1 1 0.65; border 1; bordersize 0.1; bordercolor 1 1 1 0.1 )
+	CREATE_TEXT( -40 -34 100 18 10 10, player( "stockAmmo" ), 1 1 1 0.65, 1, textscale 0.25; textstyle 3; textalignx 4; textalign ITEM_ALIGN_TOP_LEFT )
+
+	WEAPON_DETAILS( "icon_wa2000",							"wa2000" )
+	WEAPON_DETAILS( "icon_wa2000",							"wa2000_xmags" )
+	WEAPON_DETAILS( "icon_wa2000",							"wa2000_fmj" )
+	WEAPON_DETAILS( "icon_wa2000",							"wa2000_acog" )
+	WEAPON_DETAILS( "icon_wa2000",							"wa2000_thermal" )
+	WEAPON_DETAILS( "icon_wa2000",							"wa2000_heartbeat" )
+	WEAPON_DETAILS( "icon_m9beretta",						"beretta" )
+	WEAPON_DETAILS( "icon_m9beretta",						"beretta_xmags" )
+	WEAPON_DETAILS( "icon_m9beretta",						"beretta_fmj" )
+	WEAPON_DETAILS( "icon_m9beretta",						"beretta_akimbo" )
+	WEAPON_DETAILS( "icon_m9beretta",						"beretta_tactical" )
+	WEAPON_DETAILS( "icon_desert_eagle",					"deserteagle" )
+	WEAPON_DETAILS( "icon_desert_eagle",					"deserteagle_fmj" )
+	WEAPON_DETAILS( "icon_desert_eagle",					"deserteagle_akimbo" )
+	WEAPON_DETAILS( "icon_desert_eagle",					"deserteagle_tactical" )
+	WEAPON_DETAILS( "icon_desert_eagle",					"deserteaglegold" )
+	WEAPON_DETAILS( "icon_desert_eagle",					"deserteaglegold_fmj" )
+	WEAPON_DETAILS( "icon_desert_eagle",					"deserteaglegold_akimbo" )
+	WEAPON_DETAILS( "icon_desert_eagle",					"deserteaglegold_tactical" )
+
+	WEAPON_DETAILS_SPECIAL( "icon_colt_anaconda",			"anaconda",				"coltanaconda" )
+	WEAPON_DETAILS_SPECIAL( "icon_colt_anaconda",			"anaconda_fmj",			"coltanaconda_fmj" )
+	WEAPON_DETAILS_SPECIAL( "icon_colt_anaconda",			"anaconda_akimbo",		"coltanaconda_akimbo" )
+	WEAPON_DETAILS_SPECIAL( "icon_colt_anaconda",			"anaconda_tactical",	"coltanaconda_tactical" )
+
+	WEAPON_DETAILS_32( "icon_usp_45",						"usp" )
+	WEAPON_DETAILS_32( "icon_usp_45",						"usp_xmags" )
+	WEAPON_DETAILS_32( "icon_usp_45",						"usp_fmj" )
+	WEAPON_DETAILS_32( "icon_usp_45",						"usp_akimbo" )
+	WEAPON_DETAILS_32( "icon_usp_45",						"usp_tactical" )
+	
+	CUSTOM_WEAPON_DETAILS( "3-LINE RIFLE",					"3line", 						"aa12")
+	CUSTOM_WEAPON_DETAILS( "AS50",							"as50", 						"fn2000")
+	CUSTOM_WEAPON_DETAILS( "ATLAS 20MM",					"atlas", 						"rpg")
+	CUSTOM_WEAPON_DETAILS( "AX-50",							"ax50", 						"ak47")
+	CUSTOM_WEAPON_DETAILS( "BALLISTA",						"ballista", 					"p90")
+	CUSTOM_WEAPON_DETAILS( "BARRETT .50CAL",				"barrett50cal",					"barrett_xmags")
+	CUSTOM_WEAPON_DETAILS( "CHEYTAC M200",					"cheytacm200", 					"m16")
+	CUSTOM_WEAPON_DETAILS( "COMBAT BOW",					"bow",							"spas12")
+	CUSTOM_WEAPON_DETAILS( "DRAGOON",						"dragoon", 						"model1887")
+	CUSTOM_WEAPON_DETAILS( "DRAGUNOV",						"dragunov", 					"dragunov")
+	CUSTOM_WEAPON_DETAILS( "DSR-50",						"dsr50", 						"kriss")
+	CUSTOM_WEAPON_DETAILS( "DSR-50 IRON SIGHT",				"dsr50", 						"kriss_silencer")
+	CUSTOM_WEAPON_DETAILS( "HDR",							"hdr", 							"famas")
+	CUSTOM_WEAPON_DETAILS( "INTERVENTION",					"cheytac",						"cheytac_xmags")
+	CUSTOM_WEAPON_DETAILS( "INTERVENTION THERMAL",			"cheytac",						"cheytac_thermal_xmags")
+	CUSTOM_WEAPON_DETAILS( "KAR98K",						"kar98k", 						"m4")
+	CUSTOM_WEAPON_DETAILS( "KAR98K IRON SIGHT",				"kar98k", 						"m4_silencer")
+	CUSTOM_WEAPON_DETAILS( "L96A1",							"l96", 							"scar")
+	CUSTOM_WEAPON_DETAILS( "L96A1 ACOG SIGHT",				"l96", 							"scar_acog")
+	CUSTOM_WEAPON_DETAILS( "L96A1 VARIABLE ZOOM",			"l96", 							"scar_shotgun")
+	CUSTOM_WEAPON_DETAILS( "LEE ENFIELD",					"enfield", 						"beretta393")
+	CUSTOM_WEAPON_DETAILS( "LOCUS",							"locus", 						"uzi")
+	CUSTOM_WEAPON_DETAILS( "LYNX",							"lynx", 						"ump45")
+	CUSTOM_WEAPON_DETAILS( "M40A3",							"m40a3",						"m40a3" )
+	CUSTOM_WEAPON_DETAILS( "M40A3 ACOG SIGHT",				"m40a3",						"mg4_acog")
+	CUSTOM_WEAPON_DETAILS( "MK2 CARBINE",					"mk2", 							"sa80")
+	CUSTOM_WEAPON_DETAILS( "MORS THERMAL SIGHT",			"mors", 						"m240_thermal")
+	CUSTOM_WEAPON_DETAILS( "MSR",							"msr", 							"masada")
+	CUSTOM_WEAPON_DETAILS( "PELINGTON 703",					"pelington", 					"glock")
+	CUSTOM_WEAPON_DETAILS( "PSG-1",							"psg", 							"tavor")
+	CUSTOM_WEAPON_DETAILS( "PTRS-41",						"ptrs", 						"at4")
+	CUSTOM_WEAPON_DETAILS( "R700",							"r700", 						"m21")
+	CUSTOM_WEAPON_DETAILS( "R700 ACOG SIGHT",				"r700", 						"m21_acog")
+	CUSTOM_WEAPON_DETAILS( "SCAVENGER",						"scavenger", 					"mg4")
+	CUSTOM_WEAPON_DETAILS( "SDK",							"sdk", 							"pp2000")
+	CUSTOM_WEAPON_DETAILS( "SP-R 208",						"spr", 							"rpd")
+	CUSTOM_WEAPON_DETAILS( "SRS99-AM",						"srs99", 						"ranger")
+	CUSTOM_WEAPON_DETAILS( "SWISS K31",						"swiss", 						"m79")
+	CUSTOM_WEAPON_DETAILS( "LW3 TUNDRA",					"tundra", 						"striker")
+	CUSTOM_WEAPON_DETAILS( "TYPE 99",						"type99", 						"aug")
+	CUSTOM_WEAPON_DETAILS( "VKS THERMAL SIGHT",				"vks", 							"mp5k_thermal")
+	CUSTOM_WEAPON_DETAILS( "SPRINGFIELD",					"warbird", 						"fal")
+	CUSTOM_WEAPON_DETAILS( "WZ .35",						"wz35", 						"stinger")
+	CUSTOM_WEAPON_DETAILS( "ZRG 20MM",						"zrg", 							"tmp")
+}
