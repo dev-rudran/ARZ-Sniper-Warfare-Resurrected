@@ -16,6 +16,10 @@ in private matches with bots now that the original arz.gg servers are gone.
 In game, open the menu and use Change Primary / Change Secondary to pick a sniper
 (E / R to switch pages).
 
+Press H (or Third Person in the in-game menu) to switch between third and first
+person. Scoping in goes back to first person so the scope works. The H bind is set
+once from the main menu; rebind it with `bind <key> arz_togglecam`.
+
 ## What's changed from the original
 
 - Main menu has Create Game again (private match lobby), plus Join Game and Mods.

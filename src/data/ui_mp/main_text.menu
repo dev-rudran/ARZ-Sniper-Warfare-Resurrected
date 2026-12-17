@@ -15,7 +15,8 @@
 #define ON_MENU_OPEN \
 	exec							"selectStringTableEntryInDvar mp/didyouknow.csv 0 didyouknow"; \
 	uiScript						"checkFirstLaunch"; \
-	setLocalVarString				ui_hint_text "";
+	setLocalVarString				ui_hint_text ""; \
+	execOnDvarIntValue				"arz_cam_bound" 0 "bind H arz_togglecam; seta arz_cam_bound 1";
 
 #define CHECK_FOR_UPDATE_ACTION \
 	exec							"checkforupdate"; \

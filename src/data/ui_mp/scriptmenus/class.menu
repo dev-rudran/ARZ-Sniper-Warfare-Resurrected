@@ -25,10 +25,11 @@ menudef
 	REDUX_BUTTON( 0, "CHANGE PRIMARY", close "self"; open "primary" )
 	REDUX_BUTTON( 1, "CHANGE SECONDARY", close "self"; open "secondary" )
 	REDUX_BUTTON_ALL( 2, "CHANGE TEAM", scriptmenuresponse "changeteam";, 1, ;, ;, !dvarBool( "ui_allow_teamchange" ) )
-	REDUX_SEPARATOR( 3 )
-	REDUX_BUTTON( 3.25, "GAME OPTIONS", close "self"; open "pc_options_video" )
-	REDUX_BUTTON( 4.25, "LEAVE GAME", close "self"; open "popup_leavegame" )
-	REDUX_BUTTON( 5.25, "QUIT TO DESKTOP", close "self"; open "popup_quitgame" )
+	REDUX_BUTTON( 3, "THIRD PERSON [H]", close "self"; exec "arz_togglecam" )
+	REDUX_SEPARATOR( 4 )
+	REDUX_BUTTON( 4.25, "GAME OPTIONS", close "self"; open "pc_options_video" )
+	REDUX_BUTTON( 5.25, "LEAVE GAME", close "self"; open "popup_leavegame" )
+	REDUX_BUTTON( 6.25, "QUIT TO DESKTOP", close "self"; open "popup_quitgame" )
 
     CREATE_TEXT( -50 -8 0 0 1 3, "discord.gg/ARZmod", 1 1 1 0.5, 1, textscale 0.225; textalign ITEM_ALIGN_MIDDLE_LEFT )
 }
