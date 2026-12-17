@@ -1,7 +1,20 @@
 # ARZ Sniper Warfare: Resurrected
 
-Fixes for the ARZ Sniper Warfare (arz_rereleased) mod for IW4x so it can be played
-in private matches with bots, now that the original arz.gg servers are gone.
+The ARZ Sniper Warfare mod for IW4x (Modern Warfare 2), fixed so it can be played
+in private matches with bots now that the original arz.gg servers are gone.
+
+## Install
+
+1. Download `ARZ-Sniper-Warfare-Resurrected.zip` from the
+   [latest release](../../releases/latest).
+2. Extract it into your game's `mods` folder, so you end up with
+   `Call of Duty Modern Warfare 2/mods/ARZ-Sniper-Warfare-Resurrected/`.
+3. For bots, install [Bot Warfare](https://github.com/ineedbots/iw4_bot_warfare)
+   into `userraw` as its readme describes.
+4. In IW4x: Mods, load ARZ-Sniper-Warfare-Resurrected, then Create Game.
+
+In game, open the menu and use Change Primary / Change Secondary to pick a sniper
+(E / R to switch pages).
 
 ## What's changed from the original
 
@@ -16,25 +29,19 @@ in private matches with bots, now that the original arz.gg servers are gone.
   - gives the picked sniper right away and on every respawn
   - remembers picks across maps for the session
   - gives bots a random ARZ sniper each spawn
-- Meant to be used with the current Bot Warfare in `userraw`; the old copy bundled in
-  the mod is dropped.
+- The old Bot Warfare copy bundled with the mod is dropped; use the current one.
 
-## Layout
+## Development
 
 - `src/data/` - contents of `data.iwd` (menus, weapon files)
 - `src/scripts/` - GSC loaded by IW4x from the mod folder
-- `build.sh` - packs `data.iwd`, optionally installs
+- `build.sh` - packs `data.iwd`, installs into a game folder, or builds the release zip
 
-The large asset files from the original release (`images.iwd`, `mod.ff`) are not
-included. You need an existing `mods/arz_rereleased` install.
-
-## Build and install
+`images.iwd` and `mod.ff` are too big for git and only ship in the release zip.
 
 ```sh
 ./build.sh install "/path/to/Call of Duty Modern Warfare 2"
 ```
-
-Then in IW4x: Mods, load arz_rereleased, Create Game.
 
 ## Credits
 

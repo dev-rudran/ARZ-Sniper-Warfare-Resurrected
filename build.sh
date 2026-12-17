@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
-# Build data.iwd from src/ and optionally install into an IW4x game folder.
+# Build the mod from src/ and the release assets.
 #
-#   ./build.sh                      build to dist/arz_rereleased/
-#   ./build.sh install [GAME_DIR]   build, then copy into GAME_DIR/mods/arz_rereleased/
+#   ./build.sh                      build to dist/ARZ-Sniper-Warfare-Resurrected/
+#   ./build.sh install GAME_DIR     build, then copy into GAME_DIR/mods/ARZ-Sniper-Warfare-Resurrected/
+#   ./build.sh release ASSET_DIR    build, add images.iwd + mod.ff from ASSET_DIR, zip to dist/
 #
-# GAME_DIR defaults to $ARZ_GAME_DIR. The asset files (images.iwd, mod.ff) are not
-# in this repo; install only replaces data.iwd and scripts/, leaving them untouched.
+# GAME_DIR defaults to $ARZ_GAME_DIR. images.iwd and mod.ff are too large for git; they
+# ship in the release zip. install only replaces data.iwd and scripts/.
 set -euo pipefail
 
+name="ARZ-Sniper-Warfare-Resurrected"
 root="$(cd "$(dirname "$0")" && pwd)"
-out="$root/dist/arz_rereleased"
+out="$root/dist/$name"
 
-rm -rf "$out"
+rm -rf "$root/dist"
 mkdir -p "$out"
 
 python3 - "$root/src/data" "$out/data.iwd" <<'EOF'
@@ -28,13 +30,21 @@ EOF
 
 cp -r "$root/src/scripts" "$out/"
 
-if [[ "${1:-}" == "install" ]]; then
+case "${1:-}" in
+install)
 	game="${2:-${ARZ_GAME_DIR:-}}"
 	[[ -n "$game" ]] || { echo "usage: $0 install GAME_DIR (or set ARZ_GAME_DIR)" >&2; exit 1; }
-	mod="$game/mods/arz_rereleased"
-	[[ -f "$mod/mod.ff" ]] || { echo "no ARZ install at $mod (mod.ff missing)" >&2; exit 1; }
+	mod="$game/mods/$name"
+	[[ -f "$mod/mod.ff" ]] || { echo "no install at $mod (mod.ff missing); extract the release zip first" >&2; exit 1; }
 	cp "$out/data.iwd" "$mod/data.iwd"
 	rm -rf "$mod/scripts"
 	cp -r "$out/scripts" "$mod/scripts"
 	echo "installed to $mod"
-fi
+	;;
+release)
+	assets="${2:?usage: $0 release ASSET_DIR (folder with images.iwd and mod.ff)}"
+	cp "$assets/images.iwd" "$assets/mod.ff" "$out/"
+	(cd "$root/dist" && python3 -m zipfile -c "$name.zip" "$name")
+	echo "release: $root/dist/$name.zip"
+	;;
+esac
