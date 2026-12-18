@@ -96,20 +96,30 @@ arz_onPlayerSpawned()
 		self waittill( "spawned_player" );
 		waittillframeend; // let the stock class loadout finish first
 
-		if ( self arz_isBot() )
-		{
+		isBot = self arz_isBot();
+
+		if ( isBot )
 			self.pers[ "arz_primary" ] = level.arz_bot_snipers[ randomInt( level.arz_bot_snipers.size ) ];
-			self.pers[ "arz_secondary" ] = level.arz_default_secondary;
-		}
 
 		self arz_giveLoadout();
+
+		if ( isBot )
+		{
+			// Last Stand would hand them a pistol
+			self maps\mp\_utility::_unsetPerk( "specialty_pistoldeath" );
+			self thread arz_botAmmo();
+		}
 	}
 }
 
 arz_giveLoadout()
 {
 	primary = self arz_getPick( "primary", level.arz_default_primary ) + "_mp";
-	secondary = self arz_getPick( "secondary", level.arz_default_secondary ) + "_mp";
+
+	// bots only ever get the sniper: with a pistol they switch to it and stay on it
+	secondary = undefined;
+	if ( !self arz_isBot() )
+		secondary = self arz_getPick( "secondary", level.arz_default_secondary ) + "_mp";
 
 	// drop the stock class guns, keep perks / lethal / tactical
 	current = self getWeaponsListPrimaries();
@@ -119,16 +129,39 @@ arz_giveLoadout()
 	self giveWeapon( primary, 0, isSubStr( primary, "akimbo" ) );
 	self giveMaxAmmo( primary );
 
-	if ( secondary != primary )
+	if ( isDefined( secondary ) && secondary != primary )
 	{
 		self giveWeapon( secondary, 0, isSubStr( secondary, "akimbo" ) );
 		self giveMaxAmmo( secondary );
 	}
 
 	self.primaryWeapon = primary;
-	self.secondaryWeapon = secondary;
+	if ( isDefined( secondary ) )
+		self.secondaryWeapon = secondary;
+	else
+		self.secondaryWeapon = "none";
 	self.lastDroppableWeapon = primary;
 
 	self setSpawnWeapon( primary );
 	self switchToWeapon( primary );
+}
+
+// bots have no secondary to fall back on, so keep their sniper topped up
+arz_botAmmo()
+{
+	self endon( "disconnect" );
+	self endon( "death" );
+	level endon( "game_ended" );
+
+	for ( ;; )
+	{
+		wait 3;
+
+		weapon = self.primaryWeapon;
+		if ( !isDefined( weapon ) || !self hasWeapon( weapon ) )
+			continue;
+
+		if ( self getWeaponAmmoStock( weapon ) < weaponClipSize( weapon ) )
+			self giveMaxAmmo( weapon );
+	}
 }

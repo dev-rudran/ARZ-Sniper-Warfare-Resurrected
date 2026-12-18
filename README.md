@@ -33,6 +33,8 @@ once from the main menu; rebind it with `bind <key> arz_togglecam`.
   - gives the picked sniper right away and on every respawn
   - remembers picks across maps for the session
   - gives bots a random ARZ sniper each spawn
+- Bots carry only their sniper (no pistol, no Last Stand) and get their ammo topped up.
+- Deathstreaks are off for everyone (no Copycat, Painkiller, Martyrdom, Final Stand).
 - The old Bot Warfare copy bundled with the mod is dropped; use the current one.
 
 ## Development
