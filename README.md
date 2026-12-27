@@ -11,6 +11,9 @@ in private matches with bots now that the original arz.gg servers are gone.
    `Call of Duty Modern Warfare 2/mods/ARZ-Sniper-Warfare-Resurrected/`.
 3. For bots, install [Bot Warfare](https://github.com/ineedbots/iw4_bot_warfare)
    into `userraw` as its readme describes.
+   Then copy `userraw/scriptdata/waypoints` to
+   `mods/ARZ-Sniper-Warfare-Resurrected/scriptdata/waypoints`: with a mod loaded, Bot
+   Warfare only looks there, and without waypoints the bots walk into walls.
 4. In IW4x: Mods, load ARZ-Sniper-Warfare-Resurrected, then Create Game.
 
 In game, open the menu and use Change Primary / Change Secondary to pick a sniper
