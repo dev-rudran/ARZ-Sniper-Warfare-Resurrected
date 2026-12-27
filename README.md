@@ -35,6 +35,7 @@ once from the main menu; rebind it with `bind <key> arz_togglecam`.
   - gives bots a random ARZ sniper each spawn
 - Bots carry only their sniper (no pistol, no Last Stand) and get their ammo topped up.
 - Deathstreaks are off for everyone (no Copycat, Painkiller, Martyrdom, Final Stand).
+- Fixes a mid-match freeze on the x64 client when an ARZ sniper is stowed on a player's back (`arz_stowfix`, on by default).
 - The old Bot Warfare copy bundled with the mod is dropped; use the current one.
 
 ## Development
