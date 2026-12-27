@@ -57,7 +57,7 @@ arz_addRaw( list )
 arz_stowOnBack()
 {
 	currentWeapon = self getCurrentWeapon();
-	currentIsAlt = isAltModeWeapon( currentWeapon );
+	currentIsAlt = maps\mp\gametypes\_weapons::isAltModeWeapon( currentWeapon );
 
 	stowWeapon = undefined;
 	stowCamo = 0;
