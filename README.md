@@ -36,6 +36,7 @@ once from the main menu; rebind it with `bind <key> arz_togglecam`.
 - Bots carry only their sniper (no pistol, no Last Stand) and get their ammo topped up.
 - Deathstreaks are off for everyone (no Copycat, Painkiller, Martyrdom, Final Stand).
 - Fixes a mid-match freeze on the x64 client when an ARZ sniper is stowed on a player's back (`arz_stowfix`, on by default).
+- Fixes a crash on the x64 client when the Locus is drawn: four gun materials lacked a texture their shader needs (`tools/fix_modff.py`).
 - The old Bot Warfare copy bundled with the mod is dropped; use the current one.
 
 ## Development

@@ -6,7 +6,8 @@
 #   ./build.sh release ASSET_DIR    build, add images.iwd + mod.ff from ASSET_DIR, zip to dist/
 #
 # GAME_DIR defaults to $ARZ_GAME_DIR. images.iwd and mod.ff are too large for git; they
-# ship in the release zip. install only replaces data.iwd and scripts/.
+# ship in the release zip. install replaces data.iwd and scripts/
+# and patches the installed mod.ff (tools/fix_modff.py).
 set -euo pipefail
 
 name="ARZ-Sniper-Warfare-Resurrected"
@@ -39,11 +40,13 @@ install)
 	cp "$out/data.iwd" "$mod/data.iwd"
 	rm -rf "$mod/scripts"
 	cp -r "$out/scripts" "$mod/scripts"
+	python3 "$root/tools/fix_modff.py" "$mod/mod.ff"
 	echo "installed to $mod"
 	;;
 release)
 	assets="${2:?usage: $0 release ASSET_DIR (folder with images.iwd and mod.ff)}"
 	cp "$assets/images.iwd" "$assets/mod.ff" "$out/"
+	python3 "$root/tools/fix_modff.py" "$out/mod.ff"
 	(cd "$root/dist" && python3 -m zipfile -c "$name.zip" "$name")
 	echo "release: $root/dist/$name.zip"
 	;;
